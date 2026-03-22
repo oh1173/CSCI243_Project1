@@ -1,0 +1,11 @@
+commit eda17a4825b4d91adcb129f2247de4ece33afce3
+Author: oh1173 <oh1173@rit.edu>
+Date:   Sat Mar 21 23:40:23 2026 -0400
+
+    added documentation
+
+commit 7dcf6759d5be159a0948789a1a1033538fd35a55
+Author: oh1173 <oh1173@rit.edu>
+Date:   Sat Mar 21 22:27:20 2026 -0400
+
+    finished all methods
