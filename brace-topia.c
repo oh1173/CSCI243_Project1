@@ -30,9 +30,9 @@ void help(){
     fprintf(stderr, "%-12s%-10s%-10s%s\n", "'-t N'", "900000", "-t 5000", "microseconds cycle delay.");
     fprintf(stderr, "%-12s%-10s%-10s%s\n", "'-c N'", "NA", "-c4", "count cycle maximum value.");
     fprintf(stderr, "%-12s%-10s%-10s%s\n", "'-d dim'", "15", "-d 7", "width and height dimension.");
-    fprintf(stderr, "%-12s%-10s%-10s%s\n", "'-s %%str'", "50", "-s 30", "strength of preference.");
-    fprintf(stderr, "%-12s%-10s%-10s%s\n", "'-v %%vac'", "20", "-v30", "percent vacancies.");
-    fprintf(stderr, "%-12s%-10s%-10s%s\n", "'-e %%endl'", "60", "-e75", "percent Endline braces. Others want Newline.");
+    fprintf(stderr, "%-12s%-10s%-10s%s\n", "'-s %str'", "50", "-s 30", "strength of preference.");
+    fprintf(stderr, "%-12s%-10s%-10s%s\n", "'-v %vac'", "20", "-v30", "percent vacancies.");
+    fprintf(stderr, "%-12s%-10s%-10s%s\n", "'-e %endl'", "60", "-e75", "percent Endline braces. Others want Newline.");
 }
 
 /// Prints the current state of the simulation grid.
@@ -236,6 +236,7 @@ void run(bool inf, int dim, int time, int cycle, int str, int vac, int end){
         usleep( time );
         shuffle(dim, city, str, i, vacCount);
         printf("dim: %d, %%strength of preference:  %d%, %vacancy:  %d%, %%end:  %d%\n", dim, str, vac, end);
+        printf("Use Control-C to quit.");
         i++;
         }
     }
@@ -294,7 +295,7 @@ int main( int argc, char * argv[] ) {
                         }
                         i++;
                     }else{
-                        fprintf(stderr, "-c requires a value\n");
+                        fprintf(stderr, "brace-topia: option requires an argument -- 'c'\n");
                         helpError();
                         return 1;
                     }
@@ -352,7 +353,7 @@ int main( int argc, char * argv[] ) {
                         }
                         i++;
                     } else {
-                        fprintf(stderr, "-s requires a value\n");
+                        fprintf(stderr, "brace-topia: option requires an argument -- 's'\n");
                         helpError();
                         return 1;
                     }
@@ -381,7 +382,7 @@ int main( int argc, char * argv[] ) {
                         }
                         i++;
                     } else {
-                        fprintf(stderr, "-v requires a value\n");
+                        fprintf(stderr, "brace-topia: option requires an argument -- 'v'\n");
                         helpError();
                         return 1;
                     }
@@ -410,7 +411,7 @@ int main( int argc, char * argv[] ) {
                         }
                         i++;
                     } else {
-                        fprintf(stderr, "Error: -e requires a value\n");
+                        fprintf(stderr, "brace-topia: option requires an argument -- 'e'\n");
                         helpError();
                         return 1;
                     }
@@ -433,6 +434,7 @@ int main( int argc, char * argv[] ) {
 
             else{
                 fprintf(stderr, "brace-topia: invalid option -- '%s'\n", argv[i]);
+                helpError();
                 return 1;
             }
         }
