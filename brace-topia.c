@@ -273,6 +273,10 @@ int main( int argc, char * argv[] ) {
                             time = atoi(argv[i + 1]);
                         }
                         i++;
+                    }else{
+                        fprintf(stderr, "brace-topia: option requires an argument -- 'c'\n");
+                        helpError();
+                        return 1;
                     }
                 } else {
                     if (atoi(argv[i + 1]) > 0){
@@ -433,7 +437,8 @@ int main( int argc, char * argv[] ) {
             }
 
             else{
-                fprintf(stderr, "brace-topia: invalid option -- '%s'\n", argv[i]);
+                char *sub_string = argv[1] + 1;
+                fprintf(stderr, "brace-topia: invalid option -- '%s'\n", sub_string);
                 helpError();
                 return 1;
             }
